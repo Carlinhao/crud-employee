@@ -1,9 +1,8 @@
 ﻿using employers.domain.Requests;
 
-namespace employers.application.Interfaces.UserAuth
+namespace employers.application.Interfaces.UserAuth;
+
+public interface ICreateUserUseCaseAsync :
+    IRestRequestAsync<int, CreateUserRequest>
 {
-    public interface ICreateUserUseCaseAsync :
-        IRestRequestAsync<int, CreateUserRequest>
-    {
-    }
 }

@@ -1,9 +1,9 @@
-﻿using employers.domain.Entities;
+﻿using System.Threading;
+using System.Threading.Tasks;
+using employers.domain.Entities;
 using employers.domain.Entities.Employee;
 using employers.domain.Requests;
 using employers.domain.Responses;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace employers.domain.Interfaces.Repositories.Employers;
 

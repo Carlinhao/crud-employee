@@ -9,8 +9,9 @@ using employers.domain.Validators;
 
 namespace employers.application.UseCases.Employers;
 
-public class InsertEmployerUseCaseAsync(INotificationMessages notificationMessages,
-                                  IUnitOfWork unitOfWork) : IInsertEmployerUseCaseAsync
+public class InsertEmployerUseCaseAsync(
+    INotificationMessages notificationMessages,
+    IUnitOfWork unitOfWork) : IInsertEmployerUseCaseAsync
 {
     public async Task<int?> RunAsync(EmployerRequest request)
     {
@@ -21,9 +22,7 @@ public class InsertEmployerUseCaseAsync(INotificationMessages notificationMessag
         if (notification.Errors.Count > 0)
         {
             foreach (var item in notification.Errors.Select(x => x.ErrorMessage).Distinct())
-            {
                 notificationMessages.AddNotification("InsertEmployerUseCaseAsync", item, HttpStatusCode.BadRequest);
-            }
 
             return 0;
         }

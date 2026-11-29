@@ -4,6 +4,7 @@ namespace employers.domain.Entities.Occupation;
 
 public class OccupationEntity : EntityBase
 {
+    public int Id { get; set; }
     public string NameOccupation { get; set; }
     public string LevelOccupation { get; set; }
 }

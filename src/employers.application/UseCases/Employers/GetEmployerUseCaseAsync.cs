@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Threading;
+﻿using System.Threading;
 using System.Threading.Tasks;
 using employers.application.Interfaces.Empregado;
 using employers.domain.Entities;
@@ -11,5 +10,7 @@ namespace employers.application.UseCases.Employers;
 public class GetEmployerUseCaseAsync(IUnitOfWork unitOfWork) : IGetEmployerUseCaseAsync
 {
     public async Task<EmployeeResponse> RunAsync(Pagination pagination, CancellationToken cancellationToken)
-        =>  await unitOfWork.EmployerRepository.GetAll(pagination, cancellationToken);
+    {
+        return await unitOfWork.EmployerRepository.GetAll(pagination, cancellationToken);
+    }
 }

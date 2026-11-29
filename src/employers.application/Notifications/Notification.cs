@@ -8,6 +8,5 @@ public class Notification(string message, string key, HttpStatusCode statusCode)
     public string Message { get; set; } = message;
     public string Key { get; set; } = key;
 
-    [JsonIgnore]
-    public HttpStatusCode StatusCode { get; set; } = statusCode;
+    [JsonIgnore] public HttpStatusCode StatusCode { get; set; } = statusCode;
 }

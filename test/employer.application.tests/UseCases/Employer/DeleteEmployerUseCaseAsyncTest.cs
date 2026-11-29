@@ -6,31 +6,31 @@ using employers.domain.Interfaces.Repositories;
 using Moq;
 using Xunit;
 
-namespace employer.application.tests.UseCases.Employer
+namespace employer.application.tests.UseCases.Employer;
+
+public class DeleteEmployerUseCaseAsyncTest
 {
-    public class DeleteEmployerUseCaseAsyncTest
+    private readonly Mock<IUnitOfWork> _iUnitOfWork;
+    private readonly Mock<INotificationMessages> _notification;
+
+    public DeleteEmployerUseCaseAsyncTest()
     {
-        private readonly Mock<IUnitOfWork> _iUnitOfWork;
-        private readonly Mock<INotificationMessages> _notification;
+        _iUnitOfWork = new Mock<IUnitOfWork>();
+        _notification = new Mock<INotificationMessages>();
+    }
 
-        public DeleteEmployerUseCaseAsyncTest()
-        {
-            _iUnitOfWork = new Mock<IUnitOfWork>();
-            _notification = new Mock<INotificationMessages>();
-        }
+    [Fact(DisplayName = "Testing invalid Id")]
+    [Trait("Category", "Employer")]
+    public async Task DeleteEmployerUseCaseAsync__WhenInvalidID_MustDisplayMessage()
+    {
+        // Arrange
+        var useCase = new DeleteEmployerUseCaseAsync(_iUnitOfWork.Object, _notification.Object);
 
-        [Fact(DisplayName = "Testing invalid Id")]
-        [Trait("Category", "Employer")]
-        public async Task DeleteEmployerUseCaseAsync__WhenInvalidID_MustDisplayMessage()
-        {
-            // Arrange
-            var useCase = new DeleteEmployerUseCaseAsync(_iUnitOfWork.Object, _notification.Object);
+        // Act
+        await useCase.RunAsync(0);
 
-            // Act
-            await useCase.RunAsync(0);
-
-            // Assert
-            _notification.Verify(x => x.AddNotification("DeleteEmployerUseCaseAsync", "Invalid ID!", HttpStatusCode.BadRequest), Times.Once);
-        }
+        // Assert
+        _notification.Verify(
+            x => x.AddNotification("DeleteEmployerUseCaseAsync", "Invalid ID!", HttpStatusCode.BadRequest), Times.Once);
     }
 }

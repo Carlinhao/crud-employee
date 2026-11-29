@@ -9,12 +9,13 @@ using employers.domain.Interfaces.Repositories.UserAuth;
 
 namespace employers.infrastructure.Repositories.UserAuth;
 
-public class UserRepository(IDbConnection connection,
-                            IDbTransaction dbTransaction) : IUserRepository
+public class UserRepository(
+    IDbConnection connection,
+    IDbTransaction dbTransaction) : IUserRepository
 {
-    private readonly StringBuilder _stringBuilder = new ();
     private readonly IDbConnection _connection = connection;
     private readonly IDbTransaction _dbTransaction = dbTransaction;
+    private readonly StringBuilder _stringBuilder = new();
 
     public Task<int> DisableUser(int id)
     {
@@ -32,8 +33,9 @@ public class UserRepository(IDbConnection connection,
 
     public async Task<int> InsertUser(UserEntity userEntity)
     {
-        _stringBuilder.Append($"INSERT INTO User_Auth ");
-        _stringBuilder.Append($"VALUES ('{userEntity.UserName}', '{userEntity.FullName}', '{userEntity.Password}', '', '', '')");
+        _stringBuilder.Append("INSERT INTO User_Auth ");
+        _stringBuilder.Append(
+            $"VALUES ('{userEntity.UserName}', '{userEntity.FullName}', '{userEntity.Password}', '', '', '')");
 
         var result = await _connection.ExecuteAsync(_stringBuilder.ToString(), null, _dbTransaction);
 

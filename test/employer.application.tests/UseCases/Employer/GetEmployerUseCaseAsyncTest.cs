@@ -14,6 +14,7 @@ namespace employer.application.tests.UseCases.Employer;
 public class GetEmployerUseCaseAsyncTest
 {
     private readonly Mock<IUnitOfWork> _unitOfWork;
+
     public GetEmployerUseCaseAsyncTest()
     {
         _unitOfWork = new Mock<IUnitOfWork>();
@@ -28,13 +29,14 @@ public class GetEmployerUseCaseAsyncTest
         var employer = GetEmployer();
 
         // Act
-        _unitOfWork.Setup(x => x.EmployerRepository.GetAll(It.IsAny<Pagination>(), CancellationToken.None)).ReturnsAsync(employer);
+        _unitOfWork.Setup(x => x.EmployerRepository.GetAll(It.IsAny<Pagination>(), CancellationToken.None))
+            .ReturnsAsync(employer);
         var result = await useCase.RunAsync(It.IsAny<Pagination>(), CancellationToken.None);
 
         // Assert
         Assert.Equal(4, result.Employees.Count());
 
-        Assert.Collection(result.Employees, 
+        Assert.Collection(result.Employees,
             item => Assert.Equal("IT", item.Name),
             item => Assert.Equal("HR", item.Name),
             item => Assert.Equal("Business", item.Name),
@@ -42,16 +44,17 @@ public class GetEmployerUseCaseAsyncTest
     }
 
     private EmployeeResponse GetEmployer()
-        => new EmployeeResponse()
+    {
+        return new EmployeeResponse
         {
             Employees = new List<EmployeeEntity>
             {
-                new() { Id = 1, IdDepartament = 12, Name = "IT" },
-                new() { Id = 2, IdDepartament = 2, Name = "HR" },
-                new() { Id = 3, IdDepartament = 31, Name = "Business" },
-                new() { Id = 4, IdDepartament = 6, Name = "Manager" }
+                new() { Id = 1, IdDepartment = 12, Name = "IT" },
+                new() { Id = 2, IdDepartment = 2, Name = "HR" },
+                new() { Id = 3, IdDepartment = 31, Name = "Business" },
+                new() { Id = 4, IdDepartment = 6, Name = "Manager" }
             },
-            Pagination = new Pagination()
+            Pagination = new Pagination
             {
                 TotalCount = 49,
                 TotalPages = 5,
@@ -59,4 +62,5 @@ public class GetEmployerUseCaseAsyncTest
                 PageSize = 5
             }
         };
+    }
 }

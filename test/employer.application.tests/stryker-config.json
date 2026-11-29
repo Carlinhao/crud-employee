@@ -1,15 +1,15 @@
 {
-    "stryker-config": {
-        "reporters": [
-            "Json",
-            "Html"
-        ],
-        "additional-timeout": 10000,
-        "solution": "../../employer.solution.sln",
-        "project": "employers.api.csproj",
-        "mutation-level": "Complete",
-        "ignore-methods": [
-            "*Log*"
-        ]
-    }
+  "stryker-config": {
+    "reporters": [
+      "Json",
+      "Html"
+    ],
+    "additional-timeout": 10000,
+    "solution": "../../employer.solution.sln",
+    "project": "employers.api.csproj",
+    "mutation-level": "Complete",
+    "ignore-methods": [
+      "*Log*"
+    ]
+  }
 }

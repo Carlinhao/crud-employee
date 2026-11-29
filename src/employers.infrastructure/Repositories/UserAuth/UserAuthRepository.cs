@@ -10,17 +10,19 @@ using employers.domain.UserAuth;
 
 namespace employers.infrastructure.Repositories.UserAuth;
 
-public class UserAuthRepository(IDbConnection connection,
-                                IDbTransaction transaction) : IUserAuthRepository
+public class UserAuthRepository(
+    IDbConnection connection,
+    IDbTransaction transaction) : IUserAuthRepository
 {
-    private readonly StringBuilder _stringBuilder = new ();
     private readonly IDbConnection _connection = connection;
+    private readonly StringBuilder _stringBuilder = new();
     private readonly IDbTransaction _transaction = transaction;
 
     public async Task<UserEntity> ValidateCredentials(UserInfoRequest userInfoRequest)
     {
         var password = ComputeHash(userInfoRequest.Password, new HMACMD5());
-        var query = $" SELECT * FROM User_Auth WHERE NAME_USER = '{ userInfoRequest.UserName }' AND USER_PWD = '{ password }'";
+        var query =
+            $" SELECT * FROM User_Auth WHERE NAME_USER = '{userInfoRequest.UserName}' AND USER_PWD = '{password}'";
         var result = await _connection.QueryFirstAsync<UserEntity>(query, null, _transaction);
 
         return result;
@@ -28,7 +30,7 @@ public class UserAuthRepository(IDbConnection connection,
 
     public async Task<UserEntity> ValidateCredentials(string userName)
     {
-        var query = $" SELECT * FROM User_Auth WHERE NAME_USER = '{ userName }' ";
+        var query = $" SELECT * FROM User_Auth WHERE NAME_USER = '{userName}' ";
         var result = await _connection.QueryFirstAsync<UserEntity>(query, null, _transaction);
 
         return result;
@@ -50,7 +52,7 @@ public class UserAuthRepository(IDbConnection connection,
 
     private async Task<UserEntity> GetIdByUserName(UserEntity request)
     {
-        var query = $" SELECT * FROM User_Auth WHERE NAME_USER = '{ request.UserName }'";
+        var query = $" SELECT * FROM User_Auth WHERE NAME_USER = '{request.UserName}'";
         var result = await _connection.QueryFirstAsync<UserEntity>(query, null, _transaction);
 
         return result;
@@ -58,8 +60,8 @@ public class UserAuthRepository(IDbConnection connection,
 
     public static string ComputeHash(string input, HMACMD5 algorithm)
     {
-        Byte[] inputBytes = Encoding.UTF8.GetBytes(input);
-        Byte[] hashBytes = algorithm.ComputeHash(inputBytes);
+        var inputBytes = Encoding.UTF8.GetBytes(input);
+        var hashBytes = algorithm.ComputeHash(inputBytes);
 
         return BitConverter.ToString(hashBytes);
     }

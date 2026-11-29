@@ -1,5 +1,5 @@
-﻿using employers.domain.Requests;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
+using employers.domain.Requests;
 
 namespace employers.application.Interfaces.Empregado;
 

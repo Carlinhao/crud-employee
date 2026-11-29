@@ -7,30 +7,29 @@ using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 using Xunit;
 
-namespace employer.api.tests.Controllers
+namespace employer.api.tests.Controllers;
+
+public class UserControllerTest
 {
-    public class UserControllerTest
+    [Fact]
+    [Trait("Category", "UserController")]
+    public async Task InserUser_WhenDataIsvalid_MustReturnOkResult()
     {
-        [Fact]
-        [Trait("Category", "UserController")]
-        public async Task InserUser_WhenDataIsvalid_MustReturnOkResult()
-        {
-            // Arrange
-            int count = 1;
-            var fakerUser = A.Fake<ICreateUserUseCaseAsync>();
-            var fakerRequest = A.Fake<CreateUserRequest>();
-            A.CallTo(() => fakerUser.RunAsync(fakerRequest)).Returns(count);
+        // Arrange
+        var count = 1;
+        var fakerUser = A.Fake<ICreateUserUseCaseAsync>();
+        var fakerRequest = A.Fake<CreateUserRequest>();
+        A.CallTo(() => fakerUser.RunAsync(fakerRequest)).Returns(count);
 
-            var controller = new UserController(fakerUser);
+        var controller = new UserController(fakerUser);
 
-            // Act
-            var actionResult = await controller.InserUser(fakerRequest);
-            var result = actionResult as CreatedResult;
+        // Act
+        var actionResult = await controller.InserUser(fakerRequest);
+        var result = actionResult as CreatedResult;
 
-            // Assert
-            var resultInteger = result.Value.Should().BeAssignableTo<int>().Subject;
+        // Assert
+        var resultInteger = result.Value.Should().BeAssignableTo<int>().Subject;
 
-            Assert.Equal(count, resultInteger);
-        }
+        Assert.Equal(count, resultInteger);
     }
 }

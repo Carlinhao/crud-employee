@@ -7,48 +7,47 @@ using employers.domain.Responses;
 using Moq;
 using Xunit;
 
-namespace employer.application.tests.UseCases.Occupation
+namespace employer.application.tests.UseCases.Occupation;
+
+public class UpdateOccupationUseCaseAsyncTest
 {
-    public class UpdateOccupationUseCaseAsyncTest
+    private readonly Mock<INotificationMessages> _notifications;
+    private readonly Mock<IUnitOfWork> _unitOfWork;
+
+    public UpdateOccupationUseCaseAsyncTest()
     {
-        private readonly Mock<IUnitOfWork> _unitOfWork;
-        private readonly Mock<INotificationMessages> _notifications;
+        _unitOfWork = new Mock<IUnitOfWork>();
+        _notifications = new Mock<INotificationMessages>();
+    }
 
-        public UpdateOccupationUseCaseAsyncTest()
-        {
-            _unitOfWork = new Mock<IUnitOfWork>();
-            _notifications = new Mock<INotificationMessages>();
-        }
+    [Fact(DisplayName = "Update Occupation")]
+    [Trait("Categoria", "Occupation")]
+    public async Task GetOccupationUseCaseAsync_RunAsync_MsutReturnAllOccupation()
+    {
+        // Arrange
+        var useCase = new UpdateOccupationUseCaseAsync(_unitOfWork.Object, _notifications.Object);
+        var response = GetResultResponse();
+        var request = GetOccupationUpdateRequest();
 
-        [Fact(DisplayName = "Update Occupation")]
-        [Trait("Categoria", "Occupation")]
-        public async Task GetOccupationUseCaseAsync_RunAsync_MsutReturnAllOccupation()
-        {
-            // Arrange
-            var useCase = new UpdateOccupationUseCaseAsync(_unitOfWork.Object, _notifications.Object);
-            var response = GetResultResponse();
-            var request = GetOccupationUpdateRequest();
+        // Act
+        _unitOfWork.Setup(x => x.OccupationRepository.UpdateAsync(request)).ReturnsAsync(response);
 
-            // Act
-            _unitOfWork.Setup(x => x.OccupationRepository.UpdateAsync(request)).ReturnsAsync(response);
+        var result = await useCase.RunAsync(request);
 
-            var result = await useCase.RunAsync(request);
+        // Assert
+        Assert.NotNull(result);
+        Assert.True(result is ResultResponse);
+    }
 
-            // Assert
-            Assert.NotNull(result);
-            Assert.True(result is ResultResponse);
-        }
+    private OccupationUpdateRequest GetOccupationUpdateRequest()
+    {
+        return new OccupationUpdateRequest { LevelOccupation = "Sr.", NameOccupation = "Developer", Id = 1 };
+    }
 
-        private OccupationUpdateRequest GetOccupationUpdateRequest()
-        {
-            return new OccupationUpdateRequest { LevelOccupation = "Sr.", NameOccupation = "Developer", Id = 1 };
-        }
+    private ResultResponse GetResultResponse()
+    {
+        var data = GetOccupationUpdateRequest();
 
-        private ResultResponse GetResultResponse()
-        {
-            var data = GetOccupationUpdateRequest();
-
-            return new ResultResponse { Data = data, Message = "Insert with success", Success = true };
-        }
+        return new ResultResponse { Data = data, Message = "Insert with success", Success = true };
     }
 }

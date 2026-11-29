@@ -1,18 +1,15 @@
-﻿using FluentValidation;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
+using FluentValidation;
 
 namespace employers.domain.Requests;
 
 public class DepartmentRequest
 {
-    [JsonPropertyName("name")]
-    public string Name { get; set; }
+    [JsonPropertyName("name")] public string Name { get; set; }
 
-    [JsonPropertyName("manager")]
-    public int Manager { get; set; }
+    [JsonPropertyName("manager")] public int Manager { get; set; }
 
-    [JsonPropertyName("description")]
-    public string Description { get; set; }
+    [JsonPropertyName("description")] public string Description { get; set; }
 }
 
 public class DepartmentRequestValidator : AbstractValidator<DepartmentRequest>
@@ -23,7 +20,7 @@ public class DepartmentRequestValidator : AbstractValidator<DepartmentRequest>
             .NotEmpty()
             .WithMessage("Name is required.")
             .NotNull()
-            .WithMessage("Name is required."); 
+            .WithMessage("Name is required.");
 
         RuleFor(x => x.Manager)
             .NotEmpty()
