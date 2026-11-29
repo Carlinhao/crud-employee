@@ -1,5 +1,5 @@
-﻿using employers.domain.Responses;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
+using employers.domain.Responses;
 
 namespace employers.application.Interfaces.Occupation;
 

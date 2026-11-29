@@ -11,8 +11,9 @@ using employers.domain.Requests;
 
 namespace employers.application.UseCases.UserAuth;
 
-public class CreateUserUseCaseAsync(IMapper mapper,
-                                    IUnitOfWork unitOfWork) : ICreateUserUseCaseAsync
+public class CreateUserUseCaseAsync(
+    IMapper mapper,
+    IUnitOfWork unitOfWork) : ICreateUserUseCaseAsync
 {
     public async Task<int> RunAsync(CreateUserRequest request)
     {
@@ -33,8 +34,8 @@ public class CreateUserUseCaseAsync(IMapper mapper,
 
     public static string ComputeHash(string input, HMACMD5 algorithm)
     {
-        Byte[] inputBytes = Encoding.UTF8.GetBytes(input);
-        Byte[] hashBytes = algorithm.ComputeHash(inputBytes);
+        var inputBytes = Encoding.UTF8.GetBytes(input);
+        var hashBytes = algorithm.ComputeHash(inputBytes);
 
         return BitConverter.ToString(hashBytes);
     }

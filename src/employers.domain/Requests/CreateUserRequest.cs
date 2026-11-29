@@ -15,20 +15,20 @@ public class CreateUserRequestValidator : AbstractValidator<CreateUserRequest>
     {
         RuleFor(x => x.UserName)
             .NotEmpty()
-                .WithMessage("User name is required.")
+            .WithMessage("User name is required.")
             .NotNull()
-                .WithMessage("User name is required.");
+            .WithMessage("User name is required.");
 
         RuleFor(x => x.FullName)
             .NotEmpty()
-                .WithMessage("Complete name is required.")
+            .WithMessage("Complete name is required.")
             .NotNull()
-                .WithMessage("Complete name is required.");
-            
+            .WithMessage("Complete name is required.");
+
         RuleFor(x => x.Password)
             .NotEmpty()
-                .WithMessage("Password is required.")
+            .WithMessage("Password is required.")
             .NotNull()
-                .WithMessage("Password is required.");
+            .WithMessage("Password is required.");
     }
 }

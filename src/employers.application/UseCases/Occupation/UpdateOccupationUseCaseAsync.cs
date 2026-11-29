@@ -1,17 +1,18 @@
-﻿using System.Threading.Tasks;
+﻿using System.Linq;
+using System.Net;
+using System.Threading.Tasks;
 using employers.application.Interfaces.Occupation;
 using employers.application.Notifications;
 using employers.domain.Interfaces.Repositories;
 using employers.domain.Requests;
 using employers.domain.Responses;
 using employers.domain.Validators;
-using System.Linq;
-using System.Net;
 
 namespace employers.application.UseCases.Occupation;
 
-public class UpdateOccupationUseCaseAsync(IUnitOfWork unitOfWork,
-                                    INotificationMessages notification) : IUpdateOccupationUseCaseAsync
+public class UpdateOccupationUseCaseAsync(
+    IUnitOfWork unitOfWork,
+    INotificationMessages notification) : IUpdateOccupationUseCaseAsync
 {
     public async Task<ResultResponse> RunAsync(OccupationUpdateRequest request)
     {
@@ -20,9 +21,7 @@ public class UpdateOccupationUseCaseAsync(IUnitOfWork unitOfWork,
         if (erros.Errors.Count > 0)
         {
             foreach (var item in erros.Errors.Select(x => x.ErrorMessage).Distinct())
-            {
                 notification.AddNotification("", item, HttpStatusCode.BadRequest);
-            }
 
             return null;
         }

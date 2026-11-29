@@ -5,14 +5,14 @@ namespace employers.domain.Entities.Employee;
 
 public class EmployeeEntity : EntityBase
 {
+    public int Id { get; set; }
     public string Name { get; set; }
-    public int IdDepartament { get; set; }
+    public int IdDepartment { get; set; }
     public int IdOccupation { get; set; }
     public char Gender { get; set; }
     public bool Active { get; set; }
 
-    [JsonIgnore]
-    public int TotalRows { get; set; }
+    [JsonIgnore] public int TotalRows { get; set; }
 }
 
 public class EmployerEntityValidator : AbstractValidator<EmployeeEntity>
@@ -25,7 +25,7 @@ public class EmployerEntityValidator : AbstractValidator<EmployeeEntity>
             .NotNull()
             .WithMessage("Id is null");
 
-        RuleFor(x => x.IdDepartament)
+        RuleFor(x => x.IdDepartment)
             .NotEmpty()
             .WithMessage("Id Department is empty")
             .NotNull()

@@ -19,15 +19,9 @@ public sealed class UnitOfWork : IUnitOfWork
     private readonly IDbConnection _connection;
     private readonly IDbTransaction _dbTransaction;
     private bool _isDisposed;
-    
-    public IDepartmentRepository DepartmentRepository { get; private set; }
-    public IEmployerRepository EmployerRepository { get; private set; }
-    public IOccupationRepository OccupationRepository { get; private set; }
-    public IUserAuthRepository UserAuthRepository { get; private set; }
-    public IUserRepository UserRepository { get; private set; }
 
     public UnitOfWork(IDbConnection connection,
-                      IDbTransaction dbTransaction)
+        IDbTransaction dbTransaction)
     {
         _connection = connection;
         _dbTransaction = dbTransaction;
@@ -39,13 +33,24 @@ public sealed class UnitOfWork : IUnitOfWork
         UserRepository = new UserRepository(_connection, _dbTransaction);
     }
 
+    public IDepartmentRepository DepartmentRepository { get; }
+    public IEmployerRepository EmployerRepository { get; }
+    public IOccupationRepository OccupationRepository { get; }
+    public IUserAuthRepository UserAuthRepository { get; }
+    public IUserRepository UserRepository { get; }
+
     public void Dispose()
     {
         Dispose(true);
         GC.SuppressFinalize(this);
     }
 
-    private void Dispose(bool disposing) 
+    public void Transaction()
+    {
+        _dbTransaction.Commit();
+    }
+
+    private void Dispose(bool disposing)
     {
         if (!_isDisposed)
         {
@@ -62,10 +67,5 @@ public sealed class UnitOfWork : IUnitOfWork
     ~UnitOfWork()
     {
         Dispose(false);
-    }
-
-    public void Transaction()
-    {
-        _dbTransaction.Commit();
     }
 }

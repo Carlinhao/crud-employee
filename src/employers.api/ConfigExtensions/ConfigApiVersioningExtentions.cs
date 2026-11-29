@@ -14,7 +14,8 @@ public static class ConfigApiVersioningExtentions
             options.AssumeDefaultVersionWhenUnspecified = true;
             options.DefaultApiVersion = new ApiVersion(1, 0);
             options.ReportApiVersions = true;
-        }).AddApiExplorer(options => {
+        }).AddApiExplorer(options =>
+        {
             options.GroupNameFormat = "'v'VVV";
             options.SubstituteApiVersionInUrl = true;
         });

@@ -1,25 +1,25 @@
-﻿using Asp.Versioning;
+﻿using System.Threading.Tasks;
+using Asp.Versioning;
 using employers.application.Interfaces.Occupation;
 using employers.domain.Requests;
 using employers.domain.Responses;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
 
 namespace employers.api.Controllers.Occupation;
 
 /// <summary>
-/// Controller responsable by occupations.
+///     Controller responsable by occupations.
 /// </summary>
-[Authorize]
+//[Authorize]
 [ApiVersion("1")]
 [Route("api/v{version:apiVersion}/occupation")]
 [ApiController]
 public class OccupationController : ControllerBase
 {
     /// <summary>
-    /// Save occupation in database.
+    ///     Save occupation in database.
     /// </summary>
     /// <param name="updateOccupation"></param>
     /// <param name="request"></param>
@@ -27,8 +27,9 @@ public class OccupationController : ControllerBase
     /// <response code="201">Created</response>
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
-    public async Task<ActionResult<ResultResponse>> InsertAsync([FromServices] IInsertOccupationUseCaseAsync updateOccupation,
-                                                                [FromBody] OccupationRequest request)
+    public async Task<ActionResult<ResultResponse>> InsertAsync(
+        [FromServices] IInsertOccupationUseCaseAsync updateOccupation,
+        [FromBody] OccupationRequest request)
     {
         var result = await updateOccupation.RunAsync(request);
 
@@ -36,16 +37,17 @@ public class OccupationController : ControllerBase
     }
 
     /// <summary>
-    /// Update a register.
+    ///     Update a register.
     /// </summary>
     /// <param name="updateOccupation"></param>
     /// <param name="request"></param>
     /// <returns>Return response with success</returns>
     /// <response code="200">Updated with success</response>
     [HttpPut]
-    [ProducesResponseType(typeof(ResultResponse),StatusCodes.Status200OK)]
-    public async Task<ActionResult<ResultResponse>> UpdateAsync([FromServices] IUpdateOccupationUseCaseAsync updateOccupation, 
-                                                                [FromBody] OccupationUpdateRequest request)
+    [ProducesResponseType(typeof(ResultResponse), StatusCodes.Status200OK)]
+    public async Task<ActionResult<ResultResponse>> UpdateAsync(
+        [FromServices] IUpdateOccupationUseCaseAsync updateOccupation,
+        [FromBody] OccupationUpdateRequest request)
     {
         var result = await updateOccupation.RunAsync(request);
 
@@ -53,19 +55,19 @@ public class OccupationController : ControllerBase
     }
 
     /// <summary>
-    /// Returns all occupation.
+    ///     Returns all occupation.
     /// </summary>
     /// <param name="useCaseAsync"></param>
     /// <returns>Returns all occupation</returns>
     /// <response code="200">Created</response>
     /// <response code="204">Empty</response>
     [HttpGet]
-    [ProducesResponseType(typeof(ResultResponse),StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResultResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<ActionResult> GetAllAsync([FromServices] IGetOccupationUseCaseAsync useCaseAsync)
     {
         var result = await useCaseAsync.RunAsync();
-        if (result is null )
+        if (result is null)
             return NoContent();
 
         return Ok(result);

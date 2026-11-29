@@ -1,38 +1,39 @@
 ﻿using employers.domain.Entities.Employee;
 
-namespace employer.application.tests.Utils
+namespace employer.application.tests.Utils;
+
+public class EmployerBuilder
 {
-    public class EmployerBuilder
+    private int _id;
+    private int _idDepartament;
+    private string _name;
+
+    public static EmployerBuilder Novo()
     {
-        private int _id;
-        private string _name;
-        private int _idDepartament;
+        return new EmployerBuilder();
+    }
 
-        public static EmployerBuilder Novo()
-        {
-            return new EmployerBuilder();
-        }
+    public EmployerBuilder WhithId(int id)
+    {
+        _id = id;
+        return this;
+    }
 
-        public EmployerBuilder WhithId(int id)
-        {
-            _id = id;
-            return this;
-        }
-        public EmployerBuilder WhithName(string name)
-        {
-            _name = name;
-            return this;
-        }
-        public EmployerBuilder WhithIdDepartment(int idDepartament)
-        {
-            _idDepartament = idDepartament;
-            return this;
-        }
+    public EmployerBuilder WhithName(string name)
+    {
+        _name = name;
+        return this;
+    }
 
-        public EmployeeEntity Build()
-        {
-            var employer = new EmployeeEntity { Id = _id, IdDepartament = _idDepartament, Name = _name };
-            return employer;
-        }
+    public EmployerBuilder WhithIdDepartment(int idDepartament)
+    {
+        _idDepartament = idDepartament;
+        return this;
+    }
+
+    public EmployeeEntity Build()
+    {
+        var employer = new EmployeeEntity { Id = _id, IdDepartment = _idDepartament, Name = _name };
+        return employer;
     }
 }

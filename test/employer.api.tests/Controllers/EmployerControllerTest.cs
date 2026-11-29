@@ -1,4 +1,7 @@
-﻿using employers.api.Controllers.Employer;
+﻿using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using employers.api.Controllers.Employer;
 using employers.application.Interfaces.Empregado;
 using employers.application.Notifications;
 using employers.domain.Entities;
@@ -9,9 +12,6 @@ using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace employer.api.tests.Controllers;
@@ -27,7 +27,7 @@ public class EmployerControllerTest
     {
         // Arrange
         var employerController = new EmployerController(_logger.Object, _notificationMessages.Object);
-        Mock<IGetEmployerUseCaseAsync> useCase = new ();
+        Mock<IGetEmployerUseCaseAsync> useCase = new();
         var response = GetListEmployer();
         useCase.Setup(x => x.RunAsync(It.IsAny<Pagination>(), CancellationToken.None)).ReturnsAsync(response);
         var result = await employerController.GetAll(useCase.Object, It.IsAny<Pagination>(), CancellationToken.None);
@@ -43,7 +43,6 @@ public class EmployerControllerTest
             item => Assert.Equal("Business", item.Name),
             item => Assert.Equal("Management", item.Name),
             item => Assert.Equal("Marketing", item.Name));
-
     }
 
     [Fact(DisplayName = "Test method Get Employer by id")]
@@ -52,8 +51,8 @@ public class EmployerControllerTest
     {
         // Arrange
         var employerController = GeEmployerController();
-        Mock<IGetEmployerByIdUseCaseAsync> useCaseAsync = new ();
-        var response = new EmployeeEntity() { Id = 1, IdDepartament = 12, Name = "TI" };
+        Mock<IGetEmployerByIdUseCaseAsync> useCaseAsync = new();
+        var response = new EmployeeEntity { Id = 1, IdDepartment = 12, Name = "TI" };
         useCaseAsync.Setup(x => x.RunAsync(1)).ReturnsAsync(response);
         var result = await employerController.GetEmployerById(useCaseAsync.Object, 1);
 
@@ -71,8 +70,8 @@ public class EmployerControllerTest
     {
         // Arrange
         var employerController = GeEmployerController();
-        Mock<IInsertEmployerUseCaseAsync> useCaseAsync = new ();
-        var request = new EmployerRequest() { IdDepartment = 1, Name = "Business" };
+        Mock<IInsertEmployerUseCaseAsync> useCaseAsync = new();
+        var request = new EmployerRequest { IdDepartment = 1, Name = "Business" };
         useCaseAsync.Setup(x => x.RunAsync(request)).ReturnsAsync(1);
         var result = await employerController.PostAsync(useCaseAsync.Object, request);
 
@@ -89,7 +88,7 @@ public class EmployerControllerTest
     {
         // Arrange
         var employerController = GeEmployerController();
-        Mock<IDeleteEmployerUseCaseAsync> useCaseAsync = new ();
+        Mock<IDeleteEmployerUseCaseAsync> useCaseAsync = new();
         useCaseAsync.Setup(x => x.RunAsync(11)).ReturnsAsync(1);
         var result = await employerController.DeleteAsync(useCaseAsync.Object, 11);
 
@@ -106,8 +105,8 @@ public class EmployerControllerTest
     {
         // Arrange
         var employerController = GeEmployerController();
-        Mock<IUpdateEmployerUseCaseAsync> useCaseAsync = new ();
-        var request = new EmployeeEntity { Id = 1, IdDepartament = 12, Name = "TI" };
+        Mock<IUpdateEmployerUseCaseAsync> useCaseAsync = new();
+        var request = new EmployeeEntity { Id = 1, IdDepartment = 12, Name = "TI" };
         var response = GetResponse();
         useCaseAsync.Setup(r => r.RunAsync(request)).ReturnsAsync(response);
         var result = await employerController.UpdateAsync(useCaseAsync.Object, request);
@@ -122,16 +121,17 @@ public class EmployerControllerTest
     }
 
     private static EmployeeResponse GetListEmployer()
-        => new EmployeeResponse()
+    {
+        return new EmployeeResponse
         {
             Employees = new List<EmployeeEntity>
             {
-                new() { Id = 1, IdDepartament = 12, Name = "IT" },
-                new() { Id = 2, IdDepartament = 2, Name = "Business" },
-                new() { Id = 3, IdDepartament = 31, Name = "Management" },
-                new() { Id = 4, IdDepartament = 6, Name = "Marketing" }
+                new() { Id = 1, IdDepartment = 12, Name = "IT" },
+                new() { Id = 2, IdDepartment = 2, Name = "Business" },
+                new() { Id = 3, IdDepartment = 31, Name = "Management" },
+                new() { Id = 4, IdDepartment = 6, Name = "Marketing" }
             },
-            Pagination = new Pagination()
+            Pagination = new Pagination
             {
                 TotalCount = 49,
                 TotalPages = 5,
@@ -139,6 +139,7 @@ public class EmployerControllerTest
                 PageSize = 5
             }
         };
+    }
 
     private EmployerController GeEmployerController()
     {
@@ -149,7 +150,7 @@ public class EmployerControllerTest
     {
         return new ResultResponse
         {
-            Data = new EmployeeEntity { Id = 1, IdDepartament = 12, Name = "TI" },
+            Data = new EmployeeEntity { Id = 1, IdDepartment = 12, Name = "TI" },
             Message = "Update success",
             Success = true
         };

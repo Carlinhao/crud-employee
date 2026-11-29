@@ -1,9 +1,8 @@
 ﻿using employers.domain.Responses;
 
-namespace employers.application.Interfaces.UserAuth
+namespace employers.application.Interfaces.UserAuth;
+
+public interface IUserAuthRefreshTokenUseCaseAsync :
+    IRestRequestAsync<TokenResponse, TokenResponse>
 {
-    public interface IUserAuthRefreshTokenUseCaseAsync :
-        IRestRequestAsync<TokenResponse, TokenResponse>
-    {
-    }
 }

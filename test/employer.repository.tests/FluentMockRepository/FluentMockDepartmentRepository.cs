@@ -1,8 +1,8 @@
-﻿using employers.domain.Entities.Departament;
+﻿using System.Collections.Generic;
+using employers.domain.Entities.Departament;
 using employers.domain.Interfaces.Repositories.Departament;
 using employers.domain.Requests;
 using Moq;
-using System.Collections.Generic;
 
 namespace employer.repository.tests.FluentMockRepository;
 
@@ -35,11 +35,11 @@ public class FluentMockDepartmentRepository : Mock<IDepartmentRepository>
     {
         return new List<DepartmentEntity>
         {
-            new() { Id = 1, Name = "TI"},
-            new() { Id = 2, Name = "Sales"},
-            new() { Id = 3, Name = "Business"},
-            new() { Id = 4, Name = "Medical"},
-            new() { Id = 7, Name = "Marketing"},
+            new() { Id = 1, Name = "TI" },
+            new() { Id = 2, Name = "Sales" },
+            new() { Id = 3, Name = "Business" },
+            new() { Id = 4, Name = "Medical" },
+            new() { Id = 7, Name = "Marketing" }
         };
     }
 }

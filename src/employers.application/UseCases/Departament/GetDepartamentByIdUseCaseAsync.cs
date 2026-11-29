@@ -15,7 +15,8 @@ public class GetDepartamentByIdUseCaseAsync(
     {
         if (id <= 0)
         {
-            notificationMessages.AddNotification("GetDepartamentByIdUseCaseAsync", "Invalid ID!", HttpStatusCode.BadRequest);
+            notificationMessages.AddNotification("GetDepartamentByIdUseCaseAsync", "Invalid ID!",
+                HttpStatusCode.BadRequest);
             return new DepartmentEntity();
         }
 

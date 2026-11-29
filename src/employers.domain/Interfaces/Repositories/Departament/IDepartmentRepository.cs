@@ -1,7 +1,7 @@
-﻿using employers.domain.Entities.Departament;
-using employers.domain.Requests;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
+using employers.domain.Entities.Departament;
+using employers.domain.Requests;
 
 namespace employers.domain.Interfaces.Repositories.Departament;
 
