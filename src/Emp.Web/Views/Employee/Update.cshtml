@@ -1,0 +1,81 @@
+@using Emp.Web.ViewModels
+@model Emp.Web.ViewModels.EmployeeViewModel
+
+@{
+    ViewData["Title"] = "Employee";
+}
+
+<div class="container">
+    @if (TempData["Success"] is not null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <button type="button" class="btn-close" aria-label="Close"
+                    onclick="this.parentElement.style.display='none';"></button>
+            @TempData["Success"]
+        </div>
+    }
+    <form asp-controller="Employee" asp-action="Update" method="post">
+        <input type="hidden" asp-for="Id">
+
+        <!-- Campo Name -->
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Name</label>
+            <input type="text" class="form-control" asp-for="Name">
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <!-- Campo Gender -->
+            <div class="mb-3 col-4">
+                <label asp-for="Gender" class="form-label">Gender</label>
+                <select class="form-select" asp-for="Gender">
+                    <option value="">Select Gender</option>
+                    <option value="M">Male</option>
+                    <option value="F">Female</option>
+                </select>
+                <span asp-validation-for="Gender" class="text-danger"></span>
+            </div>
+            
+            <div class="mb-3 col-4">
+                <label asp-for="IdDepartment" class="form-label">Department</label>
+                <select class="form-select" asp-for="IdDepartment">
+                    @{
+                        var dados = (List<DepartmentViewModel>)ViewData["Department"]!;
+
+                        <option value="">Select Department</option>
+                        foreach (var item in dados)
+                        {
+                            <option value="@item.IdDepartment">@item.Name</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="IdDepartment" class="text-danger"></span>
+            </div>
+
+            <!-- Campo IdOccupation -->
+            <div class="mb-3 col-4">
+                <label asp-for="IdOccupation" class="form-label">Occupation</label>
+                <select class="form-select" asp-for="IdOccupation">
+                    <option value="">Select Occupation</option>
+                    @{
+                        var occupation = (List<OccupationViewModel>)ViewData["Occupation"]!;
+                        foreach (var item in occupation)
+                        {
+                            <option value="@item.IdOccupation">@item.NameOccupation - @item.LevelOccupation</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="IdOccupation" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Campo Active (Checkbox) -->
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" asp-for="Active">
+            <label class="form-check-label" asp-for="Active">Is active?</label>
+        </div>
+
+        <!-- Botão de submit -->
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
