@@ -1,5 +1,5 @@
-﻿using employers.domain.Entities.Employee;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
+using employers.domain.Entities.Employee;
 
 namespace employers.application.Interfaces.Empregado;
 

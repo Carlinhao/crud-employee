@@ -12,6 +12,7 @@ public class NotificationMessages : INotificationMessages
     {
         _notifications = [];
     }
+
     public Notification AddNotification(string key, string message, HttpStatusCode statusCode)
     {
         _notifications.Add(new Notification(message, key, statusCode));

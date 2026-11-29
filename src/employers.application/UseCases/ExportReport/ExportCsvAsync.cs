@@ -19,14 +19,15 @@ public class ExportCsvAsync(IUnitOfWork unitOfWork) : IExportCsvAsync
         foreach (var item in request.Employees)
         {
             sb.AppendFormat("{0},{1},{2},{3},{4},{5}",
-                 item.Id,
-                 item.Name,
-                 item.Gender,
-                 item.IdDepartament,
-                 item.IdOccupation,
-                 item.Active);
+                item.Id,
+                item.Name,
+                item.Gender,
+                item.IdDepartment,
+                item.IdOccupation,
+                item.Active);
             sb.AppendLine();
         }
+
         return await Task.FromResult(sb.ToString());
     }
 }

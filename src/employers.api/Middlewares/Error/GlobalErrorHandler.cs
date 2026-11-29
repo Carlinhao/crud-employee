@@ -1,44 +1,36 @@
-﻿using employers.application.Exceptions.RegraNegocio;
-using Microsoft.AspNetCore.Http;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Text.Json;
 using System.Threading.Tasks;
+using employers.application.Exceptions.RegraNegocio;
+using Microsoft.AspNetCore.Http;
 
-namespace employers.api.Middlewares.Error
+namespace employers.api.Middlewares.Error;
+
+[ExcludeFromCodeCoverage]
+public sealed class GlobalErrorHandler(RequestDelegate next)
 {
-    [ExcludeFromCodeCoverage]
-    public class GlobalErrorHandler
+    public async Task Invoke(HttpContext context)
     {
-        private readonly RequestDelegate _next;
-
-        public GlobalErrorHandler(RequestDelegate next)
+        try
         {
-            _next = next;
+            await next(context);
         }
-
-        public async Task Invoke(HttpContext context)
+        catch (Exception error)
         {
-            try
-            {
-                await _next(context);
-            }
-            catch (Exception error)
-            {
-                var response = context.Response;
-                response.ContentType = "application/json";
+            var response = context.Response;
+            response.ContentType = "application/json";
 
-                response.StatusCode = error switch
-                {
-                    RegranegocioException _ => (int)HttpStatusCode.BadRequest,// custom application error
-                    KeyNotFoundException _ => (int)HttpStatusCode.NotFound,// not found error
-                    _ => (int)HttpStatusCode.InternalServerError,// unhandled error
-                };
-                var result = JsonSerializer.Serialize(new { message = error?.Message, success = false });
-                await response.WriteAsync(result);
-            }
+            response.StatusCode = error switch
+            {
+                RegranegocioException _ => (int)HttpStatusCode.BadRequest, // custom application error
+                KeyNotFoundException _ => (int)HttpStatusCode.NotFound, // not found error
+                _ => (int)HttpStatusCode.InternalServerError // unhandled error
+            };
+            var result = JsonSerializer.Serialize(new { message = error?.Message, success = false });
+            await response.WriteAsync(result);
         }
     }
 }

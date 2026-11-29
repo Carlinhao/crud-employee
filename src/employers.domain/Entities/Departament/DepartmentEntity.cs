@@ -4,6 +4,7 @@ namespace employers.domain.Entities.Departament;
 
 public class DepartmentEntity : EntityBase
 {
+    public int Id { get; set; }
     public string Name { get; set; }
     public int Manager { get; set; }
     public string Description { get; set; }

@@ -6,7 +6,8 @@ using employers.domain.Interfaces.Repositories;
 
 namespace employers.application.UseCases.Employers;
 
-public class DeleteEmployerUseCaseAsync(IUnitOfWork unitOfWork,
+public class DeleteEmployerUseCaseAsync(
+    IUnitOfWork unitOfWork,
     INotificationMessages notification) : IDeleteEmployerUseCaseAsync
 {
     public async Task<int?> RunAsync(int id)

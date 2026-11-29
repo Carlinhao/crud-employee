@@ -16,6 +16,5 @@ public class UserEntityMap : DommelEntityMap<UserEntity>
         Map(x => x.AcessToken).ToColumn("ACESS_TOKEN");
         Map(x => x.RefreshToken).ToColumn("REFRESH_TOKEN");
         Map(x => x.RefreshTokenExpire).ToColumn("REFRESH_TOKEN_EXPIRE");
-
     }
 }

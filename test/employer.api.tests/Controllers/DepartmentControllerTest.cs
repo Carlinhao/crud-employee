@@ -1,4 +1,7 @@
-﻿using employers.api.Controllers.Department;
+﻿using System.Collections.Generic;
+using System.Net;
+using System.Threading.Tasks;
+using employers.api.Controllers.Department;
 using employers.application.Interfaces.Departament;
 using employers.application.Notifications;
 using employers.domain.Entities.Departament;
@@ -6,9 +9,6 @@ using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System.Collections.Generic;
-using System.Net;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace employer.api.tests.Controllers;
@@ -17,8 +17,8 @@ public class DepartmentControllerTest
 {
     private readonly Mock<ILogger<DepartmentController>> _logger;
     private readonly Mock<INotificationMessages> _notificationMessages;
-    private readonly Mock<IGetDepartamentUseCaseAsync> _useCaseAsync;
     private readonly Mock<IGetDepartamentByIdUseCaseAsync> _useByIdCaseAsync;
+    private readonly Mock<IGetDepartamentUseCaseAsync> _useCaseAsync;
 
     public DepartmentControllerTest()
     {
@@ -56,7 +56,7 @@ public class DepartmentControllerTest
         // Arrange
         var departmentController = GetDepartmentController();
 
-        var response = new DepartmentEntity() { Id = 1, Name = "Business" };
+        var response = new DepartmentEntity { Id = 1, Name = "Business" };
         _useByIdCaseAsync.Setup(x => x.RunAsync(1)).ReturnsAsync(response);
         var getById = await departmentController.GetById(_useByIdCaseAsync.Object, 1);
 
@@ -98,7 +98,7 @@ public class DepartmentControllerTest
 
         // Act
         var data = await controller.GetById(_useByIdCaseAsync.Object, 1);
-        var dataObjectResult = data.Should().BeOfType<NotFoundObjectResult>().Subject;
+        var dataObjectResult = data.Should().BeOfType<NotFoundResult>().Subject;
 
         // Assert
         Assert.Equal((int)HttpStatusCode.NotFound, dataObjectResult.StatusCode);
@@ -114,17 +114,17 @@ public class DepartmentControllerTest
     {
         return
         [
-            new ()
+            new DepartmentEntity
             {
                 Id = 1,
                 Name = "Business"
             },
-            new ()
+            new DepartmentEntity
             {
                 Id = 2,
                 Name = "Sales"
             },
-            new ()
+            new DepartmentEntity
             {
                 Id = 3,
                 Name = "Management"

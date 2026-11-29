@@ -10,8 +10,9 @@ using employers.domain.Validators;
 
 namespace employers.application.UseCases.Employers;
 
-public class UpdateEmployerUseCaseAsync(INotificationMessages notificationMessages,
-                                  IUnitOfWork unitOfWork) : IUpdateEmployerUseCaseAsync
+public class UpdateEmployerUseCaseAsync(
+    INotificationMessages notificationMessages,
+    IUnitOfWork unitOfWork) : IUpdateEmployerUseCaseAsync
 {
     public async Task<ResultResponse> RunAsync(EmployeeEntity entity)
     {
@@ -19,12 +20,10 @@ public class UpdateEmployerUseCaseAsync(INotificationMessages notificationMessag
 
         var employerValidator = UtilValidators.ValidadorResult(new EmployerEntityValidator(), entity);
 
-        if(employerValidator.Errors.Count > 0)
+        if (employerValidator.Errors.Count > 0)
         {
             foreach (var item in employerValidator.Errors.Select(x => x.ErrorMessage).Distinct())
-            {
                 notificationMessages.AddNotification("UpdateEmployerUseCaseAsync", item, HttpStatusCode.BadRequest);
-            }
 
             return new ResultResponse();
         }

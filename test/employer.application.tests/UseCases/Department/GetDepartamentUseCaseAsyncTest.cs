@@ -1,9 +1,9 @@
-﻿using employers.application.UseCases.Departament;
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
+using employers.application.UseCases.Departament;
 using employers.domain.Entities.Departament;
 using employers.domain.Interfaces.Repositories;
 using Moq;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace employer.application.tests.UseCases.Department;
@@ -31,7 +31,7 @@ public class GetDepartamentUseCaseAsyncTest
 
         // Assert
         Assert.NotNull(result);
-        Assert.Collection(result, 
+        Assert.Collection(result,
             item => Assert.Equal(1, item.Id),
             item => Assert.Equal(2, item.Id),
             item => Assert.Equal(3, item.Id),
@@ -43,11 +43,11 @@ public class GetDepartamentUseCaseAsyncTest
     {
         return
         [
-            new DepartmentEntity { Id = 1, Name = "TI"},
-            new DepartmentEntity { Id = 2, Name = "Sales"},
-            new DepartmentEntity { Id = 3, Name = "Business"},
-            new DepartmentEntity { Id = 4, Name = "Medical"},
-            new DepartmentEntity { Id = 7, Name = "Marketing"},
+            new DepartmentEntity { Id = 1, Name = "TI" },
+            new DepartmentEntity { Id = 2, Name = "Sales" },
+            new DepartmentEntity { Id = 3, Name = "Business" },
+            new DepartmentEntity { Id = 4, Name = "Medical" },
+            new DepartmentEntity { Id = 7, Name = "Marketing" }
         ];
     }
 }

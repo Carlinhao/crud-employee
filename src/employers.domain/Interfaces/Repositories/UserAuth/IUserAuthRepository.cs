@@ -1,6 +1,6 @@
-﻿using employers.domain.Entities.UserAuth;
+﻿using System.Threading.Tasks;
+using employers.domain.Entities.UserAuth;
 using employers.domain.UserAuth;
-using System.Threading.Tasks;
 
 namespace employers.domain.Interfaces.Repositories.UserAuth;
 

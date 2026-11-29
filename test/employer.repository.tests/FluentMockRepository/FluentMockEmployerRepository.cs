@@ -1,11 +1,11 @@
-﻿using employers.domain.Entities;
+﻿using System.Collections.Generic;
+using System.Threading;
+using employers.domain.Entities;
 using employers.domain.Entities.Employee;
 using employers.domain.Interfaces.Repositories.Employers;
 using employers.domain.Requests;
 using employers.domain.Responses;
 using Moq;
-using System.Collections.Generic;
-using System.Threading;
 
 namespace employer.repository.tests.FluentMockRepository;
 
@@ -13,7 +13,7 @@ public class FluentMockEmployerRepository : Mock<IEmployerRepository>
 {
     public FluentMockEmployerRepository GetById(object id)
     {
-        var response = new EmployeeEntity { Id = 1, IdDepartament = 5, Name = "Paul Stone" };
+        var response = new EmployeeEntity { Id = 1, IdDepartment = 5, Name = "Paul Stone" };
 
         Setup(x => x.GetById(id)).ReturnsAsync(response);
         return this;
@@ -49,9 +49,9 @@ public class FluentMockEmployerRepository : Mock<IEmployerRepository>
 
     public ResultResponse GetInsertResponse()
     {
-        var data = new EmployeeEntity { Id = 1, IdDepartament = 5, Name = "Paul Stone" };
+        var data = new EmployeeEntity { Id = 1, IdDepartment = 5, Name = "Paul Stone" };
 
-        return new ()
+        return new ResultResponse
         {
             Data = data,
             Message = "",
@@ -60,16 +60,17 @@ public class FluentMockEmployerRepository : Mock<IEmployerRepository>
     }
 
     public EmployeeResponse GetEmployers()
-        => new EmployeeResponse()
+    {
+        return new EmployeeResponse
         {
             Employees = new List<EmployeeEntity>
             {
-                new() { Id = 1, IdDepartament = 12, Name = "TI" },
-                new() { Id = 2, IdDepartament = 2, Name = "Business" },
-                new() { Id = 3, IdDepartament = 31, Name = "Management" },
-                new() { Id = 4, IdDepartament = 6, Name = "Marketing" }
+                new() { Id = 1, IdDepartment = 12, Name = "TI" },
+                new() { Id = 2, IdDepartment = 2, Name = "Business" },
+                new() { Id = 3, IdDepartment = 31, Name = "Management" },
+                new() { Id = 4, IdDepartment = 6, Name = "Marketing" }
             },
-            Pagination = new Pagination()
+            Pagination = new Pagination
             {
                 TotalCount = 49,
                 TotalPages = 5,
@@ -77,4 +78,5 @@ public class FluentMockEmployerRepository : Mock<IEmployerRepository>
                 PageSize = 5
             }
         };
+    }
 }

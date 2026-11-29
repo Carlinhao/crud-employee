@@ -6,31 +6,32 @@ using employers.domain.Interfaces.Repositories;
 using Moq;
 using Xunit;
 
-namespace employer.application.tests.UseCases.Employer
+namespace employer.application.tests.UseCases.Employer;
+
+public class GetEmployerByIdUseCaseAsyncTest
 {
-    public class GetEmployerByIdUseCaseAsyncTest
+    private readonly Mock<INotificationMessages> _notification;
+    private readonly Mock<IUnitOfWork> _unitOfWork;
+
+    public GetEmployerByIdUseCaseAsyncTest()
     {
-        private readonly Mock<IUnitOfWork> _unitOfWork;
-        private readonly Mock<INotificationMessages> _notification;
+        _unitOfWork = new Mock<IUnitOfWork>();
+        _notification = new Mock<INotificationMessages>();
+    }
 
-        public GetEmployerByIdUseCaseAsyncTest()
-        {
-            _unitOfWork = new Mock<IUnitOfWork>();
-            _notification = new Mock<INotificationMessages>();
-        }
+    [Fact(DisplayName = "Testing invalid Id")]
+    [Trait("Category", "Employer")]
+    public async Task GetEmployerByIdUseCaseAsync_WhenInvalidID_MustDisplayMessage()
+    {
+        // Arrange 
+        var useCase = new GetEmployerByIdUseCaseAsync(_notification.Object, _unitOfWork.Object);
 
-        [Fact(DisplayName = "Testing invalid Id")]
-        [Trait("Category", "Employer")]
-        public async Task GetEmployerByIdUseCaseAsync_WhenInvalidID_MustDisplayMessage()
-        {
-            // Arrange 
-            var useCase = new GetEmployerByIdUseCaseAsync(_notification.Object, _unitOfWork.Object);
+        // Act
+        await useCase.RunAsync(0);
 
-            // Act
-            await useCase.RunAsync(0);
-
-            // Assert
-            _notification.Verify(x => x.AddNotification("GetEmployerByIdUseCaseAsync", "Invalid ID!", HttpStatusCode.BadRequest), Times.Once);
-        }
+        // Assert
+        _notification.Verify(
+            x => x.AddNotification("GetEmployerByIdUseCaseAsync", "Invalid ID!", HttpStatusCode.BadRequest),
+            Times.Once);
     }
 }

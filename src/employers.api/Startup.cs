@@ -1,65 +1,61 @@
-using employers.infrastructure.SwaggerExtensions;
+using System.Diagnostics.CodeAnalysis;
 using employers.api.ConfigExtensions;
+using employers.api.Middlewares.Error;
 using employers.application.Mapper;
 using employers.infrastructure.Ioc;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Configuration;
+using employers.infrastructure.SwaggerExtensions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Prometheus;
-using System.Diagnostics.CodeAnalysis;
-using employers.api.Middlewares.Error;
 
-namespace employers.api
+namespace employers.api;
+
+[ExcludeFromCodeCoverage]
+public class Startup
 {
-    [ExcludeFromCodeCoverage]
-    public class Startup
+    public Startup(IConfiguration configuration)
     {
-        public Startup(IConfiguration configuration)
+        Configuration = configuration;
+    }
+
+    public IConfiguration Configuration { get; }
+
+
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.GetServicesExtensions(Configuration);
+        services.AddControllers();
+        services.IocConfiguration(Configuration);
+        Ioc.Rister();
+        services.GetApiVersioningExtentions();
+        services.AddAutoMapper(typeof(MappingProfile));
+        services.SwaggerServices();
+    }
+
+    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+    {
+        if (env.IsDevelopment()) app.UseDeveloperExceptionPage();
+        app.UseMiddleware<GlobalErrorHandler>();
+
+        app.UseHttpsRedirection();
+
+        app.UseAuthentication();
+        app.UseRouting();
+        app.UseHttpMetrics();
+        app.UseAuthorization();
+
+        app.UseCors();
+
+        app.UseEndpoints(endpoints =>
         {
-            Configuration = configuration;
-        }
+            endpoints.MapControllers();
+            endpoints.MapMetrics();
+        });
+        app.SwaggerConfigure();
 
-        public IConfiguration Configuration { get; }
-
-
-        public void ConfigureServices(IServiceCollection services)
-        {
-            services.GetServicesExtensions(Configuration);
-            services.AddControllers();
-            services.IocConfiguration(Configuration);
-            Ioc.Rister();
-            services.GetApiVersioningExtentions();
-            services.AddAutoMapper(typeof(MappingProfile));
-            services.SwaggerServices();            
-        }
-
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-        {
-            if (env.IsDevelopment())
-            {
-                app.UseDeveloperExceptionPage();
-            }
-            app.UseMiddleware<GlobalErrorHandler>();
-
-            app.UseHttpsRedirection();
-
-            app.UseAuthentication();
-            app.UseRouting();
-            app.UseHttpMetrics();
-            app.UseAuthorization();
-
-            app.UseCors();
-
-            app.UseEndpoints(endpoints =>
-            {
-                endpoints.MapControllers();
-                endpoints.MapMetrics();
-            });
-            app.SwaggerConfigure();
-
-            app.UseMiddleware<GlobalErrorHandler>();
-        }
+        app.UseMiddleware<GlobalErrorHandler>();
     }
 }

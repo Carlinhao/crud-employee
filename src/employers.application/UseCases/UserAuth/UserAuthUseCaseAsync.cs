@@ -1,21 +1,21 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using System;
+using System.Collections.Generic;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Threading.Tasks;
 using employers.application.Interfaces.UserAuth;
 using employers.domain.Interfaces.Repositories.UserAuth;
 using employers.domain.Responses;
 using employers.domain.Token;
 using employers.domain.UserAuth;
-using System;
-using System.Collections.Generic;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Threading.Tasks;
-
+using Microsoft.Extensions.Configuration;
 
 namespace employers.application.UseCases.UserAuth;
 
-public class UserAuthUseCaseAsync(ITokenGenerate tokenGenerate,
-                                  IUserAuthRepository userAuthRepository,
-                                  IConfiguration configuration) : IUserAuthUseCaseAsync
+public class UserAuthUseCaseAsync(
+    ITokenGenerate tokenGenerate,
+    IUserAuthRepository userAuthRepository,
+    IConfiguration configuration) : IUserAuthUseCaseAsync
 {
     private const string DATE_FORMATE = "yyyy-MM--dd HH:mm:ss";
 
@@ -26,8 +26,8 @@ public class UserAuthUseCaseAsync(ITokenGenerate tokenGenerate,
 
         var clains = new List<Claim>
         {
-            new (JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString("N")),
-            new (JwtRegisteredClaimNames.UniqueName, user.UserName)
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString("N")),
+            new(JwtRegisteredClaimNames.UniqueName, user.UserName)
         };
 
         var accessToken = await tokenGenerate.GenerateAccessToken(clains);
@@ -35,12 +35,14 @@ public class UserAuthUseCaseAsync(ITokenGenerate tokenGenerate,
 
         user.RefreshToken = refreshToken;
         user.AcessToken = accessToken;
-        user.RefreshTokenExpire = DateTime.Now.AddDays(Convert.ToDouble(configuration.GetSection("TokenExtensions:DaysToExpiry").Value));
+        user.RefreshTokenExpire =
+            DateTime.Now.AddDays(Convert.ToDouble(configuration.GetSection("TokenExtensions:DaysToExpiry").Value));
 
         await userAuthRepository.RefresUserInfo(user);
 
         var createDate = DateTime.Now;
-        var expireDate = createDate.AddMinutes(Convert.ToDouble(configuration.GetSection("TokenExtensions:Minutes").Value));
+        var expireDate =
+            createDate.AddMinutes(Convert.ToDouble(configuration.GetSection("TokenExtensions:Minutes").Value));
 
 
         return new TokenResponse

@@ -1,14 +1,14 @@
-﻿using employers.infrastructure.DbConfiguration.Interfaces;
-using System;
+﻿using System;
 using System.Data;
 using System.Diagnostics.CodeAnalysis;
+using employers.infrastructure.DbConfiguration.Interfaces;
 
 namespace employers.infrastructure.DbConfiguration.Implementation;
 
 [ExcludeFromCodeCoverage]
 public class DapperWrapper(IDbConnection dbConnection) : IDapperWrapper
 {
-    private bool _disposed = false;
+    private bool _disposed;
 
     public IDbConnection GetConnection()
     {
@@ -23,10 +23,7 @@ public class DapperWrapper(IDbConnection dbConnection) : IDapperWrapper
 
     protected virtual void Dispose(bool disposing)
     {
-        if (_disposed)
-        {
-            return;
-        }
+        if (_disposed) return;
 
         if (disposing)
         {

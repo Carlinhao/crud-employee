@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace employers.api.Controllers.CreateUser;
 
 /// <summary>
-/// Controller responsable by create a user.
+///     Controller responsable by create a user.
 /// </summary>
 [Authorize]
 [ApiVersion("1")]
@@ -17,15 +17,14 @@ namespace employers.api.Controllers.CreateUser;
 [ApiController]
 public class UserController(ICreateUserUseCaseAsync createUserUseCaseAsync) : ControllerBase
 {
-
     /// <summary>
-    /// Method responsable by insert a new user.
+    ///     Method responsable by insert a new user.
     /// </summary>
     /// <param name="request"></param>
     /// <returns>Returns a number of user created</returns>
-    /// <response code="200" ></response>
+    /// <response code="200"></response>
     [HttpPost]
-    [ProducesResponseType(typeof(HttpResponse) ,StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(HttpResponse), StatusCodes.Status201Created)]
     public async Task<IActionResult> InserUser([FromBody] CreateUserRequest request)
     {
         var result = await createUserUseCaseAsync.RunAsync(request);

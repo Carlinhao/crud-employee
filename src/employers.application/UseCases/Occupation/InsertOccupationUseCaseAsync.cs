@@ -10,19 +10,18 @@ using employers.domain.Validators;
 
 namespace employers.application.UseCases.Occupation;
 
-public class InsertOccupationUseCaseAsync(IUnitOfWork unitOfWork,
-                                    INotificationMessages notificationMessages) : IInsertOccupationUseCaseAsync
+public class InsertOccupationUseCaseAsync(
+    IUnitOfWork unitOfWork,
+    INotificationMessages notificationMessages) : IInsertOccupationUseCaseAsync
 {
     public async Task<ResultResponse> RunAsync(OccupationRequest request)
     {
         var error = UtilValidators.ValidadorResult(new OccupationRequestValidator(), request);
 
-        if (error.Errors.Count > 0 )
+        if (error.Errors.Count > 0)
         {
             foreach (var item in error.Errors.Select(x => x.ErrorMessage).Distinct())
-            {
                 notificationMessages.AddNotification("InsertOccupationUseCaseAsync", item, HttpStatusCode.BadRequest);
-            }
 
             return null;
         }

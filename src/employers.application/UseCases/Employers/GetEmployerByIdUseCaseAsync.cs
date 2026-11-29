@@ -7,8 +7,9 @@ using employers.domain.Interfaces.Repositories;
 
 namespace employers.application.UseCases.Employers;
 
-public class GetEmployerByIdUseCaseAsync(INotificationMessages notification,
-                                   IUnitOfWork unitOfWork) : IGetEmployerByIdUseCaseAsync
+public class GetEmployerByIdUseCaseAsync(
+    INotificationMessages notification,
+    IUnitOfWork unitOfWork) : IGetEmployerByIdUseCaseAsync
 {
     public async Task<EmployeeEntity> RunAsync(int id)
     {

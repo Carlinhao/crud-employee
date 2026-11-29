@@ -8,9 +8,10 @@ using Microsoft.Extensions.Configuration;
 
 namespace employers.application.UseCases.UserAuth;
 
-public class UserAuthRefreshTokenUseCaseAsync(ITokenGenerate tokenGenerate,
-                                              IUnitOfWork unitOfWork,
-                                              IConfiguration configuration) : IUserAuthRefreshTokenUseCaseAsync
+public class UserAuthRefreshTokenUseCaseAsync(
+    ITokenGenerate tokenGenerate,
+    IUnitOfWork unitOfWork,
+    IConfiguration configuration) : IUserAuthRefreshTokenUseCaseAsync
 {
     private const string DATE_FORMATE = "yyyy-MM--dd HH:mm:ss";
 
@@ -32,7 +33,8 @@ public class UserAuthRefreshTokenUseCaseAsync(ITokenGenerate tokenGenerate,
         await unitOfWork.UserAuthRepository.RefresUserInfo(user);
 
         var createDate = DateTime.Now;
-        var expireDate = createDate.AddMinutes(Convert.ToDouble(configuration.GetSection("TokenExtensions:Minutes").Value));
+        var expireDate =
+            createDate.AddMinutes(Convert.ToDouble(configuration.GetSection("TokenExtensions:Minutes").Value));
 
 
         return new TokenResponse

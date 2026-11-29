@@ -14,19 +14,14 @@ using employers.infrastructure.Repositories.UserAuth;
 namespace employers.infrastructure.Repositories;
 
 [ExcludeFromCodeCoverage]
-public class UnitOfWork : IUnitOfWork
+public sealed class UnitOfWork : IUnitOfWork
 {
     private readonly IDbConnection _connection;
     private readonly IDbTransaction _dbTransaction;
-
-    public IDepartmentRepository DepartmentRepository { get; private set; }
-    public IEmployerRepository EmployerRepository { get; private set; }
-    public IOccupationRepository OccupationRepository { get; private set; }
-    public IUserAuthRepository UserAuthRepository { get; private set; }
-    public IUserRepository UserRepository { get; private set; }
+    private bool _isDisposed;
 
     public UnitOfWork(IDbConnection connection,
-                      IDbTransaction dbTransaction)
+        IDbTransaction dbTransaction)
     {
         _connection = connection;
         _dbTransaction = dbTransaction;
@@ -38,15 +33,39 @@ public class UnitOfWork : IUnitOfWork
         UserRepository = new UserRepository(_connection, _dbTransaction);
     }
 
+    public IDepartmentRepository DepartmentRepository { get; }
+    public IEmployerRepository EmployerRepository { get; }
+    public IOccupationRepository OccupationRepository { get; }
+    public IUserAuthRepository UserAuthRepository { get; }
+    public IUserRepository UserRepository { get; }
+
     public void Dispose()
     {
-        _connection?.Dispose();
-        _dbTransaction?.Dispose();
+        Dispose(true);
         GC.SuppressFinalize(this);
     }
 
     public void Transaction()
     {
         _dbTransaction.Commit();
+    }
+
+    private void Dispose(bool disposing)
+    {
+        if (!_isDisposed)
+        {
+            _isDisposed = true;
+
+            if (disposing)
+            {
+                _connection?.Dispose();
+                _dbTransaction?.Dispose();
+            }
+        }
+    }
+
+    ~UnitOfWork()
+    {
+        Dispose(false);
     }
 }
